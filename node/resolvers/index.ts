@@ -1,6 +1,7 @@
-import { menuQueries, menuMutations } from './menu'
+import { menuQueries, menuMutations, menuType } from './menu'
 
 export const resolvers = {
+  Menu: menuType,
   Mutation: {
     ...menuMutations,
   },
