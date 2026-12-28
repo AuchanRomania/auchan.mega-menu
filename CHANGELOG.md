@@ -3,6 +3,10 @@
 
 ## [Unreleased]
 
+### Fixed
+- Menu items saved without `display` are hidden in the storefront again
+- Menu items saved without `display` or `enableSty` are still listed in the admin, so they can be edited or deleted
+
 ## [0.3.0] - 2026-12-07
 
 ### Changed
