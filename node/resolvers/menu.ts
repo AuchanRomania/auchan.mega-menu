@@ -86,9 +86,11 @@ const parseSellerIDs = (menuItems: Menu[], regionID: string) => {
   })
 }
 
+// Only items marked visible are shown: an item saved without `display` stays
+// hidden, as it was before the filtering moved to the server.
 const removeHiddenItems = (menuItems: Menu[]): Menu[] =>
   menuItems
-    .filter((item) => item.display !== false)
+    .filter((item) => item.display === true)
     .map((item) =>
       item.menu?.length ? { ...item, menu: removeHiddenItems(item.menu) } : item
     )
@@ -373,6 +375,14 @@ export const deleteMenu = async (
   return vbase
     .saveJSON('menu', 'menuItems', deleteArray)
     .then(() => deleteArray)
+}
+
+// `display` and `enableSty` are non-nullable in the schema, but items can be
+// saved without them. Answer `false` instead of nulling the whole item, so the
+// admin still lists it and it can be edited or deleted.
+export const menuType = {
+  display: (menu: Menu) => menu.display === true,
+  enableSty: (menu: Menu) => menu.enableSty === true,
 }
 
 export const menuQueries = {
